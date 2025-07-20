@@ -42,14 +42,26 @@ public class HomeController {
 //		
 //	}
 	
+//	@RequestMapping("add")
+//	public ModelAndView add(@RequestParam("num1") int i, @RequestParam("num2") int j ) {
+//
+//		ModelAndView mv = new ModelAndView();
+//		mv.setViewName("result.jsp");
+//		int num3 = i + j;
+//		mv.addObject("num3", num3);
+//				
+//		return mv;
+//		
+//	}
+//	
 	@RequestMapping("add")
-	public ModelAndView add(@RequestParam("num1") int i, @RequestParam("num2") int j ) {
+	public ModelAndView add(@RequestParam("num1") int i, @RequestParam("num2") int j, HttpSession session ) {
 
 		ModelAndView mv = new ModelAndView();
 		mv.setViewName("result.jsp");
 		int num3 = i + j;
-		mv.addObject("num3", num3);
-				
+		//mv.addObject("num3", num3);
+		session.setAttribute("num3", num3);
 		return mv;
 		
 	}
