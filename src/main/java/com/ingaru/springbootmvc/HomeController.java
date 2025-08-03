@@ -3,6 +3,7 @@ package com.ingaru.springbootmvc;
 import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
@@ -21,6 +22,10 @@ import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class HomeController {
+	
+	@Autowired
+	AlienRepo repo;
+	
 
 	@ModelAttribute
 	public void modelData(Model m) {
@@ -35,9 +40,9 @@ public class HomeController {
 	
 	@GetMapping("getAliens")
 	public String getAliens(Model m) {
-		List<Alien> aliens = Arrays.asList(new Alien(101,"Andrea"), new Alien(102, "Carolina"));
-		m.addAttribute("result",aliens);
-		return "showAliens";
+		
+		m.addAttribute("result",repo.findAll());
+		return "showAliens.jsp";
 	}
 
 	//@RequestMapping(value="addAlien", method=RequestMethod.POST)
