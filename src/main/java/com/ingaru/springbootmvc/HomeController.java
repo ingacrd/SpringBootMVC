@@ -44,10 +44,18 @@ public class HomeController {
 		m.addAttribute("result",repo.findAll());
 		return "showAliens.jsp";
 	}
+	
+	@GetMapping("getAlien")
+	public String getAlien(@RequestParam int aid,Model m) {
+		
+		m.addAttribute("result",repo.getOne(aid));
+		return "showAliens.jsp";
+	}
 
 	//@RequestMapping(value="addAlien", method=RequestMethod.POST)
 	@PostMapping("addAlien")
-	public String addAlien(Alien a) {
+	public String addAlien(@ModelAttribute Alien a) {
+		repo.save(a);
 	
 		return "result.jsp";
 	}
