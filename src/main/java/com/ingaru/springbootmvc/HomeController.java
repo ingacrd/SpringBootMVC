@@ -51,6 +51,17 @@ public class HomeController {
 		m.addAttribute("result",repo.getOne(aid));
 		return "showAliens.jsp";
 	}
+	
+	@GetMapping("getAlienByName")
+	public String getAlien(@RequestParam String aname,Model m) {
+		
+		//m.addAttribute("result",repo.findByAname(aname));
+		//m.addAttribute("result",repo.findByAnameOrderByAid(aname));
+		m.addAttribute("result",repo.findByAnameOrderByAidDesc(aname));
+		
+		
+		return "showAliens.jsp";
+	}
 
 	//@RequestMapping(value="addAlien", method=RequestMethod.POST)
 	@PostMapping("addAlien")
