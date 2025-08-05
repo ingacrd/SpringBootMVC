@@ -57,7 +57,8 @@ public class HomeController {
 		
 		//m.addAttribute("result",repo.findByAname(aname));
 		//m.addAttribute("result",repo.findByAnameOrderByAid(aname));
-		m.addAttribute("result",repo.findByAnameOrderByAidDesc(aname));
+		//m.addAttribute("result",repo.findByAnameOrderByAidDesc(aname));
+		m.addAttribute("result",repo.find(aname));
 		
 		
 		return "showAliens.jsp";
