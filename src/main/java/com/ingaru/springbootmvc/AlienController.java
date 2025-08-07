@@ -17,7 +17,8 @@ public class AlienController {
 	@Autowired
 	AlienRepo repo;
 	
-	@GetMapping("aliens")
+	//@GetMapping("aliens")
+	@GetMapping(path="aliens", produces= {"application/xml"})
 	@ResponseBody
 	public List<Alien> getAliens() {
 		 
